@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Counterfeit Atlas — Blink Edition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <h1>The Counterfeit Atlas</h1>
+    <p id="tagline">Blink Edition · 40 forged plates · 755 hidden forgeries · 120 stars · 40 moth signatures</p>
+  </div>
+  <div id="topstats">
+    <span class="chip" id="chip-stars">★ 0/120 stars</span>
+    <span class="chip" id="chip-streak">🔥 daily streak 0</span>
+    <span class="chip" id="chip-master">♛ 0 master stamps</span>
+  </div>
+</header>
+
+<main id="menu">
+  <section id="hero">
+    <div id="hero-text">
+      <h2>Maren Voss copied the atlas again.</h2>
+      <p>Plate forger Maren Voss slipped a second counterfeit atlas into the
+      guild vault — five chapters, forty plates, and 755 quiet lies woven
+      into the pictures themselves: a shadow pointing the wrong way, a
+      reflection in the wrong color, one lit window gone dark, a pennant
+      swapped on its string. Chapter V is the route she never drew on any
+      map. Ring every forgery.</p>
+      <div id="hero-chips">
+        <span class="chip hot">40 plates</span>
+        <span class="chip hot">755 forgeries</span>
+        <span class="chip hot">120 stars</span>
+        <span class="chip">5 chapters + 5 boss plates</span>
+        <span class="chip hot">hold Space: blink compare</span>
+        <span class="chip">narrowing hint 1/3→3/3</span>
+        <span class="chip">Maren's moth hidden on every plate</span>
+        <span class="chip">brass loupe 2.6×</span>
+        <span class="chip">Normal · Blitz · Pursuit · Daily</span>
+        <span class="chip">daily streak 🔥</span>
+        <span class="chip">master stamps ♛</span>
+        <span class="chip">12 badges</span>
+      </div>
+      <button id="daily-btn">▶ Play today's Daily Plate</button>
+      <p id="daily-note"></p>
+    </div>
+    <canvas id="hero-canvas" width="560" height="420"></canvas>
+  </section>
+  <section id="badges"></section>
+  <section id="chapters"></section>
+  <footer id="menu-foot">
+    <p>Keyboard: arrows move the crosshair, Tab swaps panel, Enter rings,
+    hold Space blink compare, H narrowing hint, M brass loupe, B Blitz, P Pursuit, D Daily, Esc plates.</p>
+  </footer>
+</main>
+
+<main id="play" hidden>
+  <div id="hud">
+    <button id="back-btn">← Plates</button>
+    <div id="hud-title"></div>
+    <div id="hud-count"></div>
+    <div id="hud-left"></div>
+    <div id="hud-score"></div>
+    <div id="hud-clock"></div>
+    <div id="hud-stars"></div>
+  </div>
+  <div id="modebar">
+    <button data-mode="normal">Normal</button>
+    <button data-mode="blitz">Blitz 75s</button>
+    <button data-mode="pursuit">Pursuit</button>
+    <button data-mode="daily">Daily 🔥</button>
+    <button id="hint-btn">Narrowing hint</button>
+    <button id="loupe-btn">Brass loupe 2.6× (M)</button>
+    <button id="blink-btn">Hold: blink compare (Space)</button>
+    <span id="combo"></span>
+  </div>
+  <p id="case-note"></p>
+  <div id="pursuit-rail" hidden><span>You</span><div id="rail-track"><div id="rail-you"></div><div id="rail-maren">M</div></div><span>Maren escapes</span></div>
+  <div id="panels">
+    <figure class="panel-wrap"><figcaption id="cap-a">The original plate</figcaption>
+      <canvas id="panel-a" width="560" height="420"></canvas></figure>
+    <figure class="panel-wrap"><figcaption id="cap-b">Maren's copy</figcaption>
+      <canvas id="panel-b" width="560" height="420"></canvas></figure>
+    <canvas id="loupe" width="190" height="190" hidden></canvas>
+  </div>
+  <div id="foundbar"><span id="found-label">Ringed:</span><ul id="found-list"></ul></div>
+  <div id="win-card" hidden></div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
